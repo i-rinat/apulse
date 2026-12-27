@@ -30,6 +30,9 @@ deh_perform_operation(pa_mainloop_api *api, pa_defer_event *de, void *userdata)
 {
     pa_operation *op = userdata;
     op->handler(op);
+    // Событие одноразовое: главный цикл уже вынул его из очереди, но не освобождает.
+    // Без этого каждая операция теряла 48 байт (сотни операций в секунду во время звука).
+    api->defer_free(de);
 }
 
 pa_operation *

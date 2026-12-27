@@ -51,6 +51,7 @@ pai_context_state_changed(pa_mainloop_api *api, pa_defer_event *de,
     pa_context *c = userdata;
     pai_context_set_state(c, c->new_state);
     pa_context_unref(c);
+    api->defer_free(de);
 }
 
 APULSE_EXPORT

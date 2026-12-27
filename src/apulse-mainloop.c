@@ -59,10 +59,13 @@ ml_api_defer_free(pa_defer_event *e)
 {
     trace_info_f("F %s\n", __func__);
 
+    if (!e)
+        return;
     pa_mainloop *ml = e->mainloop;
-    g_queue_remove(ml->deferred_events_queue, e);
+    gboolean was_queued = g_queue_remove(ml->deferred_events_queue, e);
     g_slice_free(pa_defer_event, e);
-    pa_mainloop_wakeup(ml);
+    if (was_queued)
+        pa_mainloop_wakeup(ml);
 }
 
 static pa_defer_event *
