@@ -38,6 +38,7 @@ deh_stream_state_changed(pa_mainloop_api *api, pa_defer_event *de,
     if (s->state_cb)
         s->state_cb(s, s->state_cb_userdata);
     pa_stream_unref(s);
+    api->defer_free(de);
 }
 
 static void
@@ -56,6 +57,7 @@ deh_stream_first_readwrite_callback(pa_mainloop_api *api, pa_defer_event *de,
             s->read_cb(s, readable_size, s->read_cb_userdata);
     }
     pa_stream_unref(s);
+    api->defer_free(de);
 }
 
 static void
